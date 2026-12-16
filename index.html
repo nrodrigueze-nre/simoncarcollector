@@ -9673,11 +9673,13 @@ function renderTabs(){
   html+=`<div class="hw-tab hw-tab-special${'nuestros-autos'===active?' active':''}" data-m="nuestros-autos" onclick="setActive('nuestros-autos','month');closeDrop()">🚗 Nuestros Autos<span class="count-pill">${na?na.cars.length:0}</span></div>`;
   const hof=getAllCars().filter(c=>c.featured);
   html+=`<div class="hw-tab hw-tab-special${'salon-fama'===active?' active':''}" data-m="salon-fama" onclick="setActive('salon-fama','hall-of-fame');closeDrop()">🏆 Salón de la Fama<span class="count-pill">${hof.length}</span></div>`;
-  html+=`<div class="hw-tab hw-tab-special${'ultimos-agregados'===active?' active':''}" data-m="ultimos-agregados" onclick="setActive('ultimos-agregados','last-added');closeDrop()">🆕 Últimos Agregados<span class="count-pill">${LAST_ADDED.length}</span></div>`;
   years.forEach(yr=>{
     const months=byYear[yr].sort((a,b)=>b.key.localeCompare(a.key));
     const yrActive=months.some(m=>m.key===active);
     html+=`<div class="hw-tab${yrActive?' active':''} hw-tab-drop" data-m="__yr${yr}" onclick="toggleDrop(this,'yr${yr}')">${yr} <span class="drop-arrow">▾</span></div>`;
+    if(yr===years[0]){
+    html+=`<div class="hw-tab hw-tab-special${'ultimos-agregados'===active?' active':''}" data-m="ultimos-agregados" onclick="setActive('ultimos-agregados','last-added');closeDrop()">🆕 Últimos Agregados<span class="count-pill">${LAST_ADDED.length}</span></div>`;
+    }
   });
   const ad=COLLECTIONS['autos-divertidos'];
   html+=`<div class="hw-tab hw-tab-fun${'autos-divertidos'===active?' active':''}" data-m="autos-divertidos" onclick="setActive('autos-divertidos','collection');closeDrop()">😄 Autos Divertidos<span class="count-pill">${ad?ad.carIds.length:0}</span></div>`;
@@ -10153,6 +10155,7 @@ window.addEventListener('load',function(){try{
     if(t&&!t.querySelector('[data-m="thismonth"]'))t.insertAdjacentHTML('afterbegin','<div class="hw-tab" data-m="thismonth" onclick="setActive(\''+mk+'\',\'month\');closeDrop()">Este mes</div>');
     if(t&&!t.querySelector('[data-m="top10"]'))t.insertAdjacentHTML('beforeend','<div class="hw-tab hw-tab-special" data-m="top10" onclick="setActive(\'top10\',\'top10\');closeDrop()">🏆 Top 10</div>');
     if(t&&!t.querySelector('[data-m="anios"]'))t.querySelector('[data-m="thismonth"]').insertAdjacentHTML('afterend','<div class="hw-tab hw-tab-drop" data-m="anios" onclick="toggleDrop(this,\'anios\')">Años <span class="drop-arrow">▾</span></div>');
+    var la=t.querySelector('[data-m="ultimos-agregados"]'),tm=t.querySelector('[data-m="thismonth"]');if(la&&tm)tm.insertAdjacentElement('afterend',la);
     if(typeof active!=='undefined'&&active===mk){var x=t.querySelector('[data-m="thismonth"]');if(x)x.classList.add('active');}
     if(typeof active!=='undefined'&&CARS[active]){var y=t.querySelector('[data-m="anios"]');if(y)y.classList.add('active');}};
   var origBD=window.buildDropItems;
